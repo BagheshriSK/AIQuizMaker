@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz Maker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AI Quiz Maker</h1>
+    </header>
+
+    <main class="main">
+      <!-- Initial State -->
+      <div id="initialState" class="state">
+        <button id="generateBtn" class="btn btn-primary">
+          Use page selection
+        </button>
+        <p class="help-text">
+          Select text on the page and right-click "Generate Quiz from Selection" 
+          or use the button above to generate a quiz from the current page.
+        </p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="state hidden">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Generating quiz...</p>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="state hidden">
+        <div class="error">
+          <p id="errorMessage"></p>
+          <button id="retryBtn" class="btn btn-secondary">Try Again</button>
+        </div>
+      </div>
+
+      <!-- Quiz State -->
+      <div id="quizState" class="state hidden">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <h2>Quiz Questions</h2>
+            <button id="checkAnswersBtn" class="btn btn-primary">Check Answers</button>
+          </div>
+
+          <div id="questionsContainer" class="questions-container">
+            <!-- Questions will be dynamically inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Results State -->
+      <div id="resultsState" class="state hidden">
+        <div class="results-container">
+          <div class="score-header">
+            <h2>Quiz Results</h2>
+            <div class="score">
+              <span id="scoreText">0 / 3</span>
+            </div>
+          </div>
+
+          <div id="resultsContainer" class="results">
+            <!-- Results will be dynamically inserted here -->
+          </div>
+
+          <div class="actions">
+            <button id="newQuizBtn" class="btn btn-primary">New Quiz</button>
+            <button id="optionsBtn" class="btn btn-secondary">Options</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Set your API key in <a href="#" id="optionsLink">Options</a></p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

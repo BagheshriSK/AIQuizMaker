@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz Maker - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AI Quiz Maker</h1>
+      <p class="subtitle">Settings & Configuration</p>
+    </header>
+
+    <main class="main">
+      <form id="optionsForm" class="options-form">
+        <!-- API Configuration -->
+        <section class="section">
+          <h2>API Configuration</h2>
+          
+          <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <div class="input-group">
+              <input type="password" id="apiKey" placeholder="Enter your OpenAI API key" required>
+              <button type="button" id="toggleApiKey" class="btn-toggle" title="Show/Hide API Key">
+                👁️
+              </button>
+            </div>
+            <small class="help-text">
+              Your API key is stored locally and only sent to the AI service when generating quizzes.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="apiEndpoint">API Endpoint</label>
+            <select id="apiProvider">
+              <option value="openai">OpenAI (api.openai.com)</option>
+              <option value="gemini">Google Gemini (generativelanguage.googleapis.com)</option>
+              <option value="custom">Custom Endpoint</option>
+            </select>
+            <input type="url" id="apiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" style="margin-top: 8px;">
+            <small class="help-text">
+              Select your API provider. Gemini offers a generous free tier!
+            </small>
+          </div>
+        </section>
+
+        <!-- Model Settings -->
+        <section class="section">
+          <h2>Model Settings</h2>
+          
+          <div class="form-group">
+            <label for="model">Model</label>
+            <select id="model">
+              <option value="gpt-4o-mini">GPT-4o Mini (OpenAI - Recommended)</option>
+              <option value="gpt-4o">GPT-4o (OpenAI)</option>
+              <option value="gpt-4-turbo">GPT-4 Turbo (OpenAI)</option>
+              <option value="gpt-3.5-turbo">GPT-3.5 Turbo (OpenAI)</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash (Google - Free!)</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro (Google)</option>
+            </select>
+            <small class="help-text">
+              Gemini 1.5 Flash is free and excellent for quiz generation!
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="temperature">Temperature: <span id="temperatureValue">0.3</span></label>
+            <input type="range" id="temperature" min="0" max="0.7" step="0.1" value="0.3">
+            <div class="range-labels">
+              <span>Focused (0.0)</span>
+              <span>Creative (0.7)</span>
+            </div>
+            <small class="help-text">
+              Lower values make responses more focused and consistent. Higher values make responses more creative.
+            </small>
+          </div>
+        </section>
+
+        <!-- Fallback Options -->
+        <section class="section">
+          <h2>Fallback Options</h2>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="offlineFallback">
+              <span class="checkmark"></span>
+              Enable offline fallback mode
+            </label>
+            <small class="help-text">
+              When enabled, generates simple keyword-based questions locally if the API is unavailable.
+            </small>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="section actions-section">
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Save Settings</span>
+              <span class="btn-loading hidden">Saving...</span>
+            </button>
+            <button type="button" id="testConnection" class="btn btn-secondary">
+              Test API Connection
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Status Messages -->
+      <div id="statusMessage" class="status-message hidden"></div>
+
+      <!-- Privacy Note -->
+      <section class="section privacy-section">
+        <h2>Privacy & Data</h2>
+        <div class="privacy-note">
+          <p><strong>No data is stored beyond your settings.</strong></p>
+          <ul>
+            <li>Your API key is stored locally in your browser</li>
+            <li>Selected text is sent only to the AI API when you request a quiz</li>
+            <li>No analytics or tracking is performed</li>
+            <li>Quiz results are temporarily cached in session storage</li>
+          </ul>
+          <p>For more information, see our <a href="#" id="privacyLink">Privacy Policy</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>AI Quiz Maker v1.0.0 | <a href="#" id="githubLink">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

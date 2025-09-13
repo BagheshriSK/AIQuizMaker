@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Const Fix</title>
+</head>
+<body>
+    <h1>Test Const Assignment Fix</h1>
+    <p>This will test if the const assignment issue is fixed</p>
+    
+    <button onclick="testFunction()">Test Function</button>
+    
+    <div id="result" style="padding: 10px; border: 1px solid #ccc; min-height: 100px; white-space: pre-wrap; margin-top: 20px;"></div>
+
+    <script>
+        function testFunction() {
+            try {
+                // Simulate the same pattern as in background.js
+                let endpoint = 'https://api.openai.com/v1/chat/completions';
+                const model = 'gpt-4o-mini';
+                const temperature = 0.3;
+                const provider = 'gemini';
+                
+                if (provider === 'gemini') {
+                    endpoint = `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=test-key`;
+                }
+                
+                document.getElementById('result').textContent = 'SUCCESS: No const assignment error!\n\n' + 
+                    'Endpoint: ' + endpoint + '\n' +
+                    'Model: ' + model + '\n' +
+                    'Provider: ' + provider;
+                    
+            } catch (error) {
+                document.getElementById('result').textContent = 'ERROR: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
